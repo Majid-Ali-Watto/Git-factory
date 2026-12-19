@@ -10,11 +10,24 @@ name: Build & Deploy to Netlify
 # only thing that deploys.
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+      - ".gitignore"
+      - ".claude/**"
       - "README.md"
   pull_request:
-    branches: [main]
+    branches:
+      - main
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+      - ".gitignore"
+      - ".claude/**"
 
 concurrency:
   group: deploy-${{ github.event.pull_request.number || 'production' }}
