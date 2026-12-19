@@ -20,12 +20,11 @@ No test or lint script exists. `npm run build` is the check.
 - `vite-plugin-seo.js`: writes a crawlable copy of the command list into `index.html` at build time. `SITE_URL` env wins over Netlify's `URL`.
 - `vite.config.js`: React, `vite-plugin-seo`, `VitePWA` (autoUpdate) and the web manifest.
 - `netlify.toml`: SPA fallback redirect and security/cache headers.
-- `.github/workflows/`: `deploy.yml` (PR previews, production on push to `main`), `add-tag.yaml` (version bump on push to `main`), `full-secret-scan.yml` (weekly).
+- `.github/workflows/`: `deploy.yml` (PR previews, production on push to `main`), `full-secret-scan.yml` (weekly).
 
 ## Rules
 
 - Add or edit commands only in `commandsData.js`. `vite-plugin-seo.js` and the filter utilities import it, so one edit updates the UI and the SEO copy.
-- Do not bump `package.json` `version` by hand on `main`. `add-tag.yaml` increments it on every push to `main` (patch, rolling to the next minor after 9) and creates a tag of the same number.
 - Netlify's own Git auto-build is disabled. Deploys happen only through `deploy.yml`, which needs the secrets `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` and the optional variable `SITE_URL`.
 - `.env` is gitignored. Do not commit it.
 
