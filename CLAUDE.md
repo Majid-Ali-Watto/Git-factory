@@ -20,7 +20,7 @@ No test or lint script exists. `npm run build` is the check.
 - `vite-plugin-seo.js`: writes a crawlable copy of the command list into `index.html` at build time. `SITE_URL` env wins over Netlify's `URL`.
 - `vite.config.js`: React, `vite-plugin-seo`, `VitePWA` (autoUpdate) and the web manifest.
 - `netlify.toml`: SPA fallback redirect and security/cache headers.
-- `.github/workflows/`: `deploy.yml` (PR previews, production on push to `main`), `full-secret-scan.yml` (weekly).
+- `.github/workflows/`: `deploy.yml` (PR previews, production on push to `main`), `full-secret-scan.yml` (monthly).
 
 ## Rules
 
